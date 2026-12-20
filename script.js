@@ -1,110 +1,93 @@
+// Lista de pessoas (cada uma com nome e idade)
 const pessoas = [
-  { nome: "Ana Silva", idade: 23 },
-  { nome: "Bruno Souza", idade: 31 },
-  { nome: "Carla Santos", idade: 27 },
-  { nome: "Daniel Oliveira", idade: 35 },
-  { nome: "Eduarda Lima", idade: 22 },
-  { nome: "Felipe Costa", idade: 29 },
-  { nome: "Gabriela Alves", idade: 26 },
-  { nome: "Henrique Pereira", idade: 33 },
-  { nome: "Isabela Rodrigues", idade: 24 },
-  { nome: "João Martins", idade: 30 },
-  { nome: "Karina Gomes", idade: 28 },
-  { nome: "Lucas Ribeiro", idade: 21 },
-  { nome: "Mariana Fernandes", idade: 32 },
-  { nome: "Nicolas Carvalho", idade: 25 },
-  { nome: "Olívia Rocha", idade: 34 },
-  { nome: "Paulo Dias", idade: 36 },
-  { nome: "Quésia Barros", idade: 23 },
-  { nome: "Rafael Teixeira", idade: 27 },
-  { nome: "Sabrina Moreira", idade: 29 },
-  { nome: "Thiago Freitas", idade: 31 },
-  { nome: "Ursula Nunes", idade: 26 },
-  { nome: "Victor Batista", idade: 28 },
-  { nome: "Wesley Moura", idade: 33 },
-  { nome: "Xênia Farias", idade: 24 },
-  { nome: "Yasmin Duarte", idade: 22 },
-  { nome: "Zeca Pacheco", idade: 35 },
-  { nome: "Aline Castro", idade: 27 },
-  { nome: "Bernardo Melo", idade: 30 },
-  { nome: "Camila Peixoto", idade: 25 },
-  { nome: "Diego Araújo", idade: 34 },
-  { nome: "Elaine Viana", idade: 28 },
-  { nome: "Fernando Braga", idade: 37 },
-  { nome: "Giovana Tavares", idade: 23 },
-  { nome: "Hugo Cardoso", idade: 32 },
-  { nome: "Ingrid Rezende", idade: 26 },
-  { nome: "Juliano Borges", idade: 31 },
-  { nome: "Kelly Monteiro", idade: 29 },
-  { nome: "Leonardo Cunha", idade: 33 },
-  { nome: "Mônica Queiroz", idade: 36 },
-  { nome: "Natália Coelho", idade: 24 },
-  { nome: "Otávio Andrade", idade: 35 },
-  { nome: "Patrícia Neves", idade: 27 },
-  { nome: "Renan Macedo", idade: 30 },
-  { nome: "Simone Guedes", idade: 28 },
-  { nome: "Túlio Correia", idade: 34 },
-  { nome: "Vanessa Rangel", idade: 25 },
-  { nome: "Willian Lacerda", idade: 31 },
-  { nome: "Xavier Torres", idade: 38 },
-  { nome: "Yuri Albuquerque", idade: 22 },
-  { nome: "Zilda Fonseca", idade: 40 },
-  { nome: "Josefa", idade: 68 },
+  { nome: "Ana", idade: 26 },
+  { nome: "Artur", idade: 31 },
+  { nome: "Jonathan", idade: 32 },
+  { nome: "Lucas", idade: 28 },
+  { nome: "Luísa", idade: 23 },
 ];
 
-const searchNomeInput = document.getElementById("search-nome");
-const searchIdadeInput = document.getElementById("search-idade");
-const searchButton = document.getElementById("search-button");
-const resultsContainer = document.getElementById("results");
-const addButton = document.getElementById("add-button");
+// Pega os elementos do HTML pelo id
+const campoNome = document.getElementById("nome");
+const botaoBuscar = document.getElementById("botao-buscar");
+const botaoApagar = document.getElementById("botao-apagar");
+const botaoAdicionar = document.getElementById("botao-adicionar");
+const resultados = document.getElementById("resultados");
 
+// Mostra uma lista de pessoas na tela
+function mostrar(lista) {
+  resultados.innerHTML = ""; // limpa a tela
 
-searchButton.addEventListener("click", function () {
-  const termoBuscaNome = searchNomeInput.value.toLowerCase();
-  const termoBuscaIdade = searchIdadeInput.value.toLowerCase();
-  if (!termoBuscaNome && !termoBuscaIdade ) {
-    alert("Por favor, insira um nome ou idade.");
+  // Se a lista estiver vazia, avisa e para
+  if (lista.length === 0) {
+    const item = document.createElement("li");
+    item.textContent = "Nenhuma pessoa encontrada.";
+    resultados.appendChild(item);
     return;
   }
 
-  // Filtra pessoas, caso elas estejam dentro da lista de pessoas, e normaliza os nomes para evitar problemas com acentos e diferenças de caixa (maiúsculas/minúsculas) (acentos) e caps lock
- const resultados = pessoas.filter((pessoa) => {
-  return (
-    pessoa.nome
-      .toLowerCase()
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .includes(termoBuscaNome) &&
-    (termoBuscaIdade ? pessoa.idade == termoBuscaIdade : true)
+  // Cria um <li> para cada pessoa
+  lista.forEach((pessoa) => {
+    const item = document.createElement("li");
+    item.textContent = pessoa.nome + " - " + pessoa.idade + " anos";
+    resultados.appendChild(item);
+  });
+}
+
+// BUSCAR: procura pessoas pelo nome
+function buscar() {
+  // Tira espaços das pontas e deixa tudo minúsculo
+  const nomeDigitado = campoNome.value.trim().toLowerCase();
+
+  // Guarda quem tem o texto digitado no nome ("lu" acha Lucas e Luísa)
+  // Com o campo vazio, mostra todo mundo
+  const encontrados = pessoas.filter((pessoa) =>
+    pessoa.nome.toLowerCase().includes(nomeDigitado)
   );
-});
 
+  mostrar(encontrados);
+}
 
-  // Limpa os resultados anteriores
-  resultsContainer.innerHTML = "";
+// ADICIONAR: coloca uma pessoa nova na lista
+function adicionar() {
+  const nome = campoNome.value.trim();
 
-  // Exibe os resultados
-  if (resultados.length > 0) {
-    resultados.forEach((pessoa) => {
-      const li = document.createElement("li");
-      li.textContent = `${pessoa.nome} - ${pessoa.idade} anos`;
-      resultsContainer.appendChild(li);
-    });
-  } else {
-    resultsContainer.innerHTML = "<li>Nenhuma pessoa encontrada.</li>";
-  }
-});
-
-addButton.addEventListener("click", function () {
-  const addNomePessoa = searchNomeInput.value.toLowerCase()
-  const addIdadePessoa = searchIdadeInput.value
-  if (!addNomePessoa || !addIdadePessoa){
-    alert("Digite um nome ou idade");
+  // Não deixa adicionar com o campo vazio
+  if (nome === "") {
+    alert("Digite um nome para adicionar.");
     return;
   }
 
-  pessoas.push({nome:addNomePessoa, idade:addIdadePessoa,}); 
+  // Não deixa adicionar um nome que já existe
+  const jaExiste = pessoas.some(
+    (pessoa) => pessoa.nome.toLowerCase() === nome.toLowerCase()
+  );
+  if (jaExiste) {
+    alert(nome + " já está na lista.");
+    return;
+  }
 
+  // Pergunta a idade numa janelinha e converte o texto em número
+  const idade = Number(prompt("Qual a idade de " + nome + "?"));
 
+  // Se não for um número válido, cancela
+  if (!idade || idade < 0) {
+    alert("Idade inválida.");
+    return;
+  }
 
-} )
+  pessoas.push({ nome: nome, idade: idade }); // adiciona no fim da lista
+  campoNome.value = "";                        // limpa o campo
+  mostrar(pessoas);                            // mostra a lista atualizada
+}
+
+// APAGAR: limpa o campo e os resultados
+function apagar() {
+  campoNome.value = "";
+  resultados.innerHTML = "";
+}
+
+// Liga cada botão à sua função
+botaoBuscar.addEventListener("click", buscar);
+botaoAdicionar.addEventListener("click", adicionar);
+botaoApagar.addEventListener("click", apagar);

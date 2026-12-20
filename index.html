@@ -6,36 +6,24 @@
     <title>Buscador de pessoas</title>
     <link rel="stylesheet" href="style.css" />
   </head>
+
   <body>
-    <main class="app">
-      <section class="search-panel" aria-labelledby="page-title">
-        <div class="heading">
-          <span class="eyebrow">Busca inteligente</span>
-          <h1 id="page-title">Buscador de pessoas</h1>
-          <p>Encontre pessoas pelo nome, idade ou combine os dois filtros.</p>
+    <main>
+      <div class="buscador">
+        <h1>Buscador de pessoas</h1>
+
+        <label for="nome">Nome</label>
+        <input type="text" id="nome" placeholder="Digite um nome" />
+
+        <div class="botoes">
+          <button type="button" id="botao-buscar">Buscar</button>
+          <button type="button" id="botao-adicionar">Adicionar</button>
+          <button type="button" id="botao-apagar">Apagar</button>
         </div>
 
-        <div class="search-form">
-          <label for="search-nome">
-            Nome
-            <input type="text" id="search-nome" placeholder="Digite o nome" />
-          </label>
-
-          <label for="search-idade">
-            Idade
-            <input type="number" id="search-idade" placeholder="Digite a idade" min="0" />
-          </label>
-
-          <div class="actions">
-            <button id="search-button" class="button primary" type="button">Buscar</button>
-            <button id="add-button" class="button secondary" type="button">Adicionar</button>
-          </div>
-        </div>
-
-        <ul id="results" class="results" aria-live="polite"></ul>
-      </section>
+        <ul id="resultados"></ul>
+      </div>
     </main>
-
     <script src="script.js"></script>
   </body>
 </html>
